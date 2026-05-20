@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alkamart — Toko Kampus Universitas Pakuan</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Boxicons CDN -->
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loader" class="loader">
+    <div class="loader__inner">
+      <div class="loader__logo">Alkamart</div>
+      <div class="loader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container navbar__container">
+      <!-- Logo -->
+      <a href="#home" class="navbar__logo">
+        <span class="logo__icon">⬡</span>
+        <span class="logo__text">Alka<span>mart</span></span>
+      </a>
+
+      <!-- Nav Links -->
+      <ul class="navbar__links" id="navLinks">
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#produk" class="nav-link">Produk</a></li>
+        <li><a href="#tentang" class="nav-link">Tentang Kami</a></li>
+        <li><a href="#program" class="nav-link">Program</a></li>
+        <li><a href="#lokasi" class="nav-link">Lokasi</a></li>
+        <li><a href="#kontak" class="nav-link">Kontak</a></li>
+      </ul>
+
+      <!-- CTA + Hamburger -->
+      <div class="navbar__actions">
+        <a href="#kontak" class="btn btn--maroon navbar__cta">Hubungi Kami</a>
+        <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <!-- Decorative SVG pattern -->
+    <div class="hero__pattern" aria-hidden="true">
+      <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="hexPattern" x="0" y="0" width="60" height="52" patternUnits="userSpaceOnUse">
+            <polygon points="30,2 58,17 58,35 30,50 2,35 2,17" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#hexPattern)"/>
+      </svg>
+    </div>
+
+    <!-- Floating blobs -->
+    <div class="hero__blob hero__blob--1" aria-hidden="true"></div>
+    <div class="hero__blob hero__blob--2" aria-hidden="true"></div>
+
+    <div class="container hero__container">
+      <div class="hero__badge">
+        <span class="badge__dot"></span>
+        <span>Buka Sekarang · Senin–Sabtu 08.00–17.00</span>
+      </div>
+
+      <h1 class="hero__title">
+        Solusi Kebutuhan<br />
+        <span class="hero__title--highlight">Mahasiswa</span><br />
+        di Kampus
+      </h1>
+
+      <p class="hero__sub">
+        Dari makanan, minuman, hingga kebutuhan harian —<br class="hide-mobile" />
+        semua ada di <strong>Alkamart</strong>.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#produk" class="btn btn--white">
+          <i class='bx bx-store'></i> Lihat Produk
+        </a>
+        <a href="#lokasi" class="btn btn--outline-white">
+          <i class='bx bx-map-pin'></i> Kunjungi Kami
+        </a>
+      </div>
+
+      <!-- Stats ribbon -->
+      <div class="hero__stats">
+        <div class="stat">
+          <span class="stat__num">50+</span>
+          <span class="stat__label">Produk Tersedia</span>
+        </div>
+        <div class="stat__divider"></div>
+        <div class="stat">
+          <span class="stat__num">6</span>
+          <span class="stat__label">Hari Operasional</span>
+        </div>
+        <div class="stat__divider"></div>
+        <div class="stat">
+          <span class="stat__num">100%</span>
+          <span class="stat__label">Harga Terjangkau</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero visual card -->
+    <div class="hero__visual">
+      <div class="hero__card">
+        <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=500&auto=format&fit=crop&q=80" alt="Produk Alkamart" class="hero__img" loading="lazy" />
+        <div class="hero__card-tag">
+          <i class='bx bx-leaf'></i> Produk Segar Harian
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUK SECTION ========== -->
+  <section class="produk" id="produk">
+    <div class="container">
+
+      <!-- Section Header -->
+      <div class="section-header fade-in">
+        <span class="section-label">Katalog Kami</span>
+        <h2 class="section-title">Produk <span>Unggulan</span></h2>
+        <p class="section-desc">Pilihan lengkap untuk kebutuhan sehari-hari kamu di kampus.</p>
+      </div>
+
+      <!-- Search + Filter -->
+      <div class="produk__toolbar fade-in">
+        <div class="search-bar">
+          <i class='bx bx-search'></i>
+          <input type="text" id="searchInput" placeholder="Cari produk..." autocomplete="off" />
+        </div>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-tab active" data-filter="all">Semua</button>
+          <button class="filter-tab" data-filter="minuman">Minuman</button>
+          <button class="filter-tab" data-filter="makanan">Makanan</button>
+          <button class="filter-tab" data-filter="snack">Snack</button>
+          <button class="filter-tab" data-filter="kebutuhan">Kebutuhan</button>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="produk__grid" id="productGrid">
+
+        <!-- Card 1 -->
+        <article class="product-card fade-in" data-category="minuman" data-name="Air Mineral">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&auto=format&fit=crop&q=80" alt="Air Mineral" loading="lazy" />
+            <span class="product-card__badge">Terlaris</span>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Minuman</span>
+            <h3 class="product-card__name">Air Mineral</h3>
+            <p class="product-card__desc">Botol 600ml, segar dan higienis</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 3.000</span>
+              <button class="btn btn--maroon btn--sm">
+                <i class='bx bx-cart-add'></i> Beli
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="product-card fade-in" data-category="snack" data-name="Snack Ringan">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1621939514649-280e2ee25f60?w=400&auto=format&fit=crop&q=80" alt="Snack Ringan" loading="lazy" />
+            <span class="product-card__badge product-card__badge--orange">Favorit</span>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Snack</span>
+            <h3 class="product-card__name">Snack Ringan</h3>
+            <p class="product-card__desc">Berbagai pilihan cemilan gurih & manis</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 5.000</span>
+              <button class="btn btn--maroon btn--sm">
+                <i class='bx bx-cart-add'></i> Beli
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="product-card fade-in" data-category="makanan" data-name="Mie Instan">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1569050467447-ce54b3bbc37d?w=400&auto=format&fit=crop&q=80" alt="Mie Instan" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Makanan</span>
+            <h3 class="product-card__name">Mie Instan</h3>
+            <p class="product-card__desc">Berbagai varian rasa, praktis & mengenyangkan</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 3.500</span>
+              <button class="btn btn--maroon btn--sm">
+                <i class='bx bx-cart-add'></i> Beli
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="product-card fade-in" data-category="minuman" data-name="Minuman Dingin">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=400&auto=format&fit=crop&q=80" alt="Minuman Dingin" loading="lazy" />
+            <span class="product-card__badge">Segar</span>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Minuman</span>
+            <h3 class="product-card__name">Minuman Dingin</h3>
+            <p class="product-card__desc">Teh, jus, dan minuman botol dingin segar</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 5.000</span>
+              <button class="btn btn--maroon btn--sm">
+                <i class='bx bx-cart-add'></i> Beli
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="product-card fade-in" data-category="makanan" data-name="Roti & Kue">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&auto=format&fit=crop&q=80" alt="Roti & Kue" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Makanan</span>
+            <h3 class="product-card__name">Roti & Kue</h3>
+            <p class="product-card__desc">Sarapan praktis untuk mahasiswa aktif</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 4.000</span>
+              <button class="btn btn--maroon btn--sm">
+                <i class='bx bx-cart-add'></i> Beli
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="product-card fade-in" data-category="kebutuhan" data-name="Alat Tulis">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?w=400&auto=format&fit=crop&q=80" alt="Alat Tulis" loading="lazy" />
+            <span class="product-card__badge product-card__badge--yellow">Baru</span>
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Kebutuhan</span>
+            <h3 class="product-card__name">Alat Tulis</h3>
+            <p class="product-card__desc">Pulpen, buku, dan perlengkapan belajar</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 2.000</span>
+              <button class="btn btn--maroon btn--sm">
+                <i class='bx bx-cart-add'></i> Beli
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 7 -->
+        <article class="product-card fade-in" data-category="snack" data-name="Cokelat & Permen">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1511381939415-e44015466834?w=400&auto=format&fit=crop&q=80" alt="Cokelat & Permen" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Snack</span>
+            <h3 class="product-card__name">Cokelat & Permen</h3>
+            <p class="product-card__desc">Pemanis hari-hari kuliah yang panjang</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 3.000</span>
+              <button class="btn btn--maroon btn--sm">
+                <i class='bx bx-cart-add'></i> Beli
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 8 -->
+        <article class="product-card fade-in" data-category="kebutuhan" data-name="Masker & Tisu">
+          <div class="product-card__img-wrap">
+            <img src="https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&auto=format&fit=crop&q=80" alt="Masker & Tisu" loading="lazy" />
+          </div>
+          <div class="product-card__body">
+            <span class="product-card__category">Kebutuhan</span>
+            <h3 class="product-card__name">Masker & Tisu</h3>
+            <p class="product-card__desc">Kebutuhan harian untuk menjaga kebersihan</p>
+            <div class="product-card__footer">
+              <span class="product-card__price">Rp 5.000</span>
+              <button class="btn btn--maroon btn--sm">
+                <i class='bx bx-cart-add'></i> Beli
+              </button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <i class='bx bx-search-alt'></i>
+        <p>Produk tidak ditemukan.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== TENTANG KAMI SECTION ========== -->
+  <section class="tentang" id="tentang">
+    <div class="container tentang__container">
+
+      <div class="tentang__visual fade-in">
+        <div class="tentang__img-wrap">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&auto=format&fit=crop&q=80" alt="Tim Alkamart" loading="lazy" />
+          <div class="tentang__quote">
+            <i class='bx bxs-quote-alt-left'></i>
+            <p>"Dekat, Murah, dan Bermanfaat"</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="tentang__content fade-in">
+        <span class="section-label section-label--white">Tentang Kami</span>
+        <h2 class="section-title section-title--white">Di Balik <span class="highlight-orange">Alkamart</span></h2>
+        <p class="tentang__desc">
+          Alkamart adalah toko retail kampus yang beroperasi di bawah naungan <strong>DKM Alkautsar Universitas Pakuan</strong>, dikelola oleh <strong>Divisi Bisnis dan Kemitraan</strong>. Kami hadir sebagai solusi terpercaya untuk memenuhi kebutuhan harian para mahasiswa.
+        </p>
+        <p class="tentang__desc">
+          Berlokasi strategis di depan Masjid Al-Kautsar, Alkamart mudah dijangkau dan menyediakan produk-produk berkualitas dengan harga yang bersahabat di kantong mahasiswa.
+        </p>
+
+        <div class="tentang__values">
+          <div class="value-item">
+            <div class="value-item__icon"><i class='bx bx-heart'></i></div>
+            <div>
+              <h4>Peduli Mahasiswa</h4>
+              <p>Harga terjangkau untuk semua kalangan</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-item__icon"><i class='bx bx-shield-quarter'></i></div>
+            <div>
+              <h4>Amanah & Terpercaya</h4>
+              <p>Dikelola dengan penuh tanggung jawab</p>
+            </div>
+          </div>
+          <div class="value-item">
+            <div class="value-item__icon"><i class='bx bx-group'></i></div>
+            <div>
+              <h4>Berbasis Komunitas</h4>
+              <p>Tumbuh bersama civitas kampus</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== PROGRAM SECTION ========== -->
+  <section class="program" id="program">
+    <div class="container">
+
+      <div class="section-header fade-in">
+        <span class="section-label">Inisiatif Kami</span>
+        <h2 class="section-title">Program <span>Alkamart</span></h2>
+        <p class="section-desc">Lebih dari sekadar toko — kami bergerak untuk komunitas.</p>
+      </div>
+
+      <div class="program__grid">
+
+        <!-- Jumat Berkah -->
+        <div class="program-card program-card--maroon fade-in">
+          <div class="program-card__icon">
+            <i class='bx bx-donate-heart'></i>
+          </div>
+          <div class="program-card__header">
+            <span class="program-card__tag">Program Sosial</span>
+            <h3>Jumat Berkah</h3>
+          </div>
+          <div class="program-card__body">
+            <p>Program berbagi dari Alkamart untuk mendukung kepedulian dan keberkahan di lingkungan kampus. Setiap Jumat, kami hadir membawa kebaikan bagi sesama.</p>
+            <div class="program-card__highlight">
+              <i class='bx bx-calendar-check'></i>
+              <span>Setiap Hari Jumat</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Open Collaboration -->
+        <div class="program-card program-card--orange fade-in">
+          <div class="program-card__icon">
+            <i class='bx bx-network-chart'></i>
+          </div>
+          <div class="program-card__header">
+            <span class="program-card__tag">Kemitraan</span>
+            <h3>Open Collaboration</h3>
+          </div>
+          <div class="program-card__body">
+            <p>Kami terbuka untuk kerja sama dengan berbagai pihak — UKM, komunitas, atau mitra bisnis — untuk berkembang bersama dan menciptakan dampak positif.</p>
+            <div class="program-card__highlight">
+              <i class='bx bx-link-external'></i>
+              <span>Hubungi Divisi Kemitraan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote card -->
+        <div class="program-card program-card--cream fade-in">
+          <div class="program-card__quote">
+            <i class='bx bxs-quote-alt-left'></i>
+            <blockquote>
+              "Berdagang dengan jujur, berbagi dengan ikhlas — itulah semangat Alkamart."
+            </blockquote>
+            <cite>— DKM Alkautsar, Universitas Pakuan</cite>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LOKASI SECTION ========== -->
+  <section class="lokasi" id="lokasi">
+    <div class="container lokasi__container">
+
+      <div class="lokasi__info fade-in">
+        <span class="section-label">Temukan Kami</span>
+        <h2 class="section-title">Lokasi <span>Alkamart</span></h2>
+
+        <div class="lokasi__details">
+          <div class="lokasi__item">
+            <div class="lokasi__item-icon"><i class='bx bx-map'></i></div>
+            <div>
+              <h4>Alamat</h4>
+              <p>Depan Masjid Al-Kautsar,<br />Universitas Pakuan, Bogor</p>
+            </div>
+          </div>
+          <div class="lokasi__item">
+            <div class="lokasi__item-icon"><i class='bx bx-time'></i></div>
+            <div>
+              <h4>Jam Operasional</h4>
+              <p>Senin – Sabtu<br />08.00 – 17.00 WIB</p>
+            </div>
+          </div>
+          <div class="lokasi__item">
+            <div class="lokasi__item-icon"><i class='bx bx-calendar-x'></i></div>
+            <div>
+              <h4>Libur</h4>
+              <p>Minggu & Hari Libur Nasional</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://maps.google.com/?q=Universitas+Pakuan+Bogor" target="_blank" rel="noopener" class="btn btn--maroon">
+          <i class='bx bx-map-alt'></i> Buka di Google Maps
+        </a>
+      </div>
+
+      <div class="lokasi__map fade-in">
+        <div class="map-placeholder">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3963.0!2d106.7920!3d-6.5780!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69c5c5e6f00001%3A0x1!2sUniversitas+Pakuan!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Lokasi Alkamart - Universitas Pakuan">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== KONTAK SECTION ========== -->
+  <section class="kontak" id="kontak">
+    <div class="container">
+
+      <div class="section-header fade-in">
+        <span class="section-label">Hubungi Kami</span>
+        <h2 class="section-title">Ada Pertanyaan? <span>Yuk Ngobrol!</span></h2>
+        <p class="section-desc">Kami siap membantu. Hubungi kami lewat kanal berikut.</p>
+      </div>
+
+      <div class="kontak__grid">
+
+        <div class="kontak-card kontak-card--wa fade-in">
+          <div class="kontak-card__icon">
+            <i class='bx bxl-whatsapp'></i>
+          </div>
+          <h3>WhatsApp</h3>
+          <p>Chat langsung untuk pertanyaan, kemitraan, atau informasi produk.</p>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener" class="btn btn--maroon">
+            <i class='bx bxl-whatsapp'></i> Chat di WhatsApp
+          </a>
+        </div>
+
+        <div class="kontak-card kontak-card--ig fade-in">
+          <div class="kontak-card__icon">
+            <i class='bx bxl-instagram'></i>
+          </div>
+          <h3>Instagram</h3>
+          <p>Follow kami untuk update produk terbaru, promo, dan program Jumat Berkah.</p>
+          <a href="https://instagram.com/alkamart" target="_blank" rel="noopener" class="btn btn--maroon">
+            <i class='bx bxl-instagram'></i> @alkamart
+          </a>
+        </div>
+
+        <div class="kontak-card kontak-card--email fade-in">
+          <div class="kontak-card__icon">
+            <i class='bx bx-envelope'></i>
+          </div>
+          <h3>Email</h3>
+          <p>Untuk keperluan kemitraan formal dan kerja sama resmi dengan Alkamart.</p>
+          <a href="mailto:alkamart@unpak.ac.id" class="btn btn--maroon">
+            <i class='bx bx-send'></i> Kirim Email
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container footer__container">
+
+      <div class="footer__brand">
+        <a href="#home" class="navbar__logo footer__logo">
+          <span class="logo__icon">⬡</span>
+          <span class="logo__text">Alka<span>mart</span></span>
+        </a>
+        <p class="footer__tagline">Dekat, Murah, dan Bermanfaat</p>
+        <div class="footer__socials">
+          <a href="#" aria-label="WhatsApp"><i class='bx bxl-whatsapp'></i></a>
+          <a href="#" aria-label="Instagram"><i class='bx bxl-instagram'></i></a>
+          <a href="#" aria-label="Email"><i class='bx bx-envelope'></i></a>
+        </div>
+      </div>
+
+      <div class="footer__links">
+        <h4>Navigasi</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#produk">Produk</a></li>
+          <li><a href="#tentang">Tentang Kami</a></li>
+          <li><a href="#program">Program</a></li>
+          <li><a href="#lokasi">Lokasi</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__info">
+        <h4>Informasi</h4>
+        <ul>
+          <li><i class='bx bx-time'></i> Senin – Sabtu, 08.00 – 17.00 WIB</li>
+          <li><i class='bx bx-map'></i> Depan Masjid Al-Kautsar, Universitas Pakuan</li>
+          <li><i class='bx bx-building-house'></i> DKM Alkautsar — Divisi Bisnis & Kemitraan</li>
+        </ul>
+      </div>
+
+    </div>
+    <div class="footer__bottom">
+      <p>© 2025 Alkamart · DKM Alkautsar Universitas Pakuan. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+    <i class='bx bx-chevron-up'></i>
+  </button>
+
+  <!-- Main Script -->
+  <script src="script.js"></script>
+</body>
+</html>
